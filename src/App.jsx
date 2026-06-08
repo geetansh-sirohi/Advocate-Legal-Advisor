@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LanguageProvider } from './hooks/useLanguage';
+import { ThemeProvider } from './hooks/useTheme';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -62,20 +63,22 @@ const AnimatedRoutes = () => {
 
 const App = () => (
   <BrowserRouter>
-    <LanguageProvider>
-      <div className="flex flex-col min-h-screen bg-[#0F0F0F] text-[#F0EDE6]">
-        {/* Global film grain */}
-        <div className="noise-overlay" aria-hidden="true" />
-        <ScrollToTop />
-        {/* Single unified nav — contains lang toggle, tubelight pills, call now, mobile menu */}
-        <Navbar />
-        <div className="flex-1">
-          <AnimatedRoutes />
+    <ThemeProvider>
+      <LanguageProvider>
+        <div className="flex flex-col min-h-screen bg-[#0F0F0F] text-[#F0EDE6] transition-colors duration-300">
+          {/* Global film grain */}
+          <div className="noise-overlay" aria-hidden="true" />
+          <ScrollToTop />
+          {/* Single unified nav — contains lang toggle, theme toggle, tubelight pills, call now, mobile menu */}
+          <Navbar />
+          <div className="flex-1">
+            <AnimatedRoutes />
+          </div>
+          <Footer />
+          <WhatsAppButton />
         </div>
-        <Footer />
-        <WhatsAppButton />
-      </div>
-    </LanguageProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   </BrowserRouter>
 );
 

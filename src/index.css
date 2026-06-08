@@ -179,3 +179,749 @@
   animation: marquee-vertical var(--duration, 40s) linear infinite;
 }
 
+/* ==========================================
+   Light Mode: Premium Warm Yellowish Neobrutalism Design
+   ========================================== */
+.light-mode {
+  --color-bg: #FFFDF0; /* Warm yellowish cream background */
+  --color-surface: #FFFFFF;
+  --color-border: #101010;
+  --color-text: #101010;
+  --color-muted: #4A4A4A;
+  --color-gold: #CC5803;
+  --color-gold-light: #FF9505;
+  --color-gold-dim: #A84E07;
+
+  background-color: #FFFDF0 !important;
+  color: #101010 !important;
+  
+  /* Neobrutalist dotted grid background */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px) !important;
+  background-size: 24px 24px !important;
+}
+
+/* Global resets for body & layout elements in light mode */
+.light-mode body {
+  background-color: #FFFDF0 !important;
+  color: #101010 !important;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px) !important;
+  background-size: 24px 24px !important;
+}
+
+.light-mode header,
+.light-mode footer,
+.light-mode main,
+.light-mode section {
+  background-color: #FFFDF0 !important;
+  color: #101010 !important;
+}
+
+/* Override inline background color styles for sections */
+.light-mode section[style*="background"],
+.light-mode main[style*="background"],
+.light-mode header[style*="background"],
+.light-mode footer[style*="background"] {
+  background-color: #FFFDF0 !important;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px) !important;
+  background-size: 24px 24px !important;
+}
+
+/* Turn off black gradients & vignettes in Hero */
+.light-mode #hero {
+  background-color: #FFFDF0 !important;
+}
+.light-mode #hero div[class*="bg-gradient-to-tr"],
+.light-mode #hero div[style*="radial-gradient"],
+.light-mode #hero div[style*="linear-gradient(to top"],
+.light-mode div[class*="bottom-fade"],
+.light-mode div[style*="linear-gradient(to top, #0A0602"] {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* Hide background waves (Shader/Raycast canvas) in light mode as requested */
+.light-mode canvas,
+.light-mode #hero canvas,
+.light-mode div[class*="ShaderBackground"],
+.light-mode div[class*="ShaderBackground"] canvas {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* Global text color correction for specific inline text colors */
+.light-mode .text-\[\#F0EDE6\],
+.light-mode [class*="text-[#F0EDE6]"],
+.light-mode [class*="text-[rgb(240,237,230)]"] {
+  color: #101010 !important; /* Make white-cream text rich charcoal black */
+}
+
+.light-mode .text-\[\#888888\],
+.light-mode [class*="text-[#888888]"],
+.light-mode [class*="text-neutral-500"],
+.light-mode .text-gray-400,
+.light-mode .text-gray-500 {
+  color: #4A4A4A !important; /* Make grey text darker for accessibility */
+}
+
+/* High contrast corrections for yellow/gold inline text */
+.light-mode .text-\[\#FFB627\],
+.light-mode .text-\[\#FFC971\],
+.light-mode [class*="text-[#FFB627]"],
+.light-mode [class*="text-[#FFC971]"] {
+  color: #CC5803 !important; /* Dark orange/bronze instead of yellow */
+}
+
+.light-mode .text-\[\#FF9505\],
+.light-mode [class*="text-[#FF9505]"] {
+  color: #CC5803 !important;
+}
+
+.light-mode .text-\[\#7A6230\],
+.light-mode [class*="text-[#7A6230]"] {
+  color: #A84E07 !important; /* Rich copper-bronze */
+}
+
+/* Headings color corrections */
+.light-mode h1,
+.light-mode h2,
+.light-mode h3,
+.light-mode h4,
+.light-mode h5,
+.light-mode h6 {
+  color: #101010 !important;
+  text-shadow: none !important;
+}
+
+/* Hero Section Headings: High contrast orange and deep bronze (original colors corrected) */
+.light-mode #hero h1 {
+  text-shadow: none !important;
+}
+.light-mode #hero h1[style*="color: rgb(240, 237, 230)"],
+.light-mode #hero h1[style*="color: #F0EDE6"],
+.light-mode #hero h1[style*="color:#F0EDE6"] {
+  color: #CC5803 !important; /* Change middle cream word "LEGAL" to orange-bronze */
+}
+.light-mode #hero h1[style*="color: rgb(255, 149, 5)"],
+.light-mode #hero h1[style*="color: #FF9505"] {
+  color: #A84E07 !important; /* Darker orange for ADVOCATE */
+}
+.light-mode #hero h1[style*="color: rgb(255, 201, 113)"],
+.light-mode #hero h1[style*="color: #FFC971"] {
+  color: #CC5803 !important; /* Darker gold for ADVISOR */
+}
+
+/* Section Headings */
+.light-mode .section-heading h2,
+.light-mode h2[style*="color: rgb(253, 201, 114)"],
+.light-mode h2[style*="color: #FDC972"] {
+  color: #CC5803 !important;
+  font-weight: 900 !important;
+}
+.light-mode .section-heading p,
+.light-mode p[class*="text-gray-600"] {
+  color: #4A4A4A !important;
+}
+
+/* Translucent cards in Hero (Google review & CJM Court cards) */
+.light-mode div[style*="rgba(18,10,2,0.85)"] {
+  background: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 6px 6px 0px 0px #101010 !important;
+  border-radius: 20px !important;
+}
+.light-mode div[style*="rgba(18,10,2,0.85)"] p,
+.light-mode div[style*="rgba(18,10,2,0.85)"] span {
+  color: #101010 !important;
+}
+.light-mode div[style*="rgba(18,10,2,0.85)"] p[style*="color: #FFC971"] {
+  color: #CC5803 !important;
+}
+
+/* Free Consultation button in Hero Section */
+.light-mode #hero a[style*="color: rgb(255, 182, 39)"],
+.light-mode #hero a[style*="color: #FFB627"],
+.light-mode #hero a[class*="border"] {
+  border-color: #101010 !important;
+  color: #101010 !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 2px 2px 0px #101010 !important;
+}
+
+/* Why Choose Us Cards */
+.light-mode div[class*="bg-gradient-to-b from-[#181512]"] {
+  background: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px 0px #101010 !important;
+  border-radius: 20px !important;
+}
+.light-mode div[class*="bg-gradient-to-b from-[#181512]"] h3 {
+  color: #CC5803 !important;
+}
+.light-mode div[class*="bg-gradient-to-b from-[#181512]"] p {
+  color: #101010 !important;
+  font-weight: 600 !important;
+}
+.light-mode div[class*="bg-[#CC5803]/10"],
+.light-mode div[class*="bg-[#FF9505]/10"] {
+  background-color: #FFFCEF !important;
+  border: 1.5px solid #101010 !important;
+}
+.light-mode div[class*="bg-[#CC5803]/10"] p,
+.light-mode div[class*="bg-[#FF9505]/10"] p,
+.light-mode div[class*="bg-[#CC5803]/10"] div,
+.light-mode div[class*="bg-[#FF9505]/10"] div {
+  color: #101010 !important;
+}
+
+/* Service Folder Cards */
+.light-mode .folder-back {
+  background: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px 0px #101010 !important;
+}
+.light-mode svg path[fill="url(#frontFlapGrad)"] {
+  fill: #FFFFFF !important;
+  stroke: #101010 !important;
+  stroke-width: 2px !important;
+}
+.light-mode div[class*="folder-front"] h3,
+.light-mode svg + div h3 {
+  color: #101010 !important;
+}
+.light-mode div[class*="folder-front"] p,
+.light-mode svg + div p {
+  color: #4A4A4A !important;
+  font-weight: 600 !important;
+}
+.light-mode div[class*="folder-front"] span,
+.light-mode svg + div span {
+  color: #CC5803 !important;
+  font-weight: 700 !important;
+}
+.light-mode div[class*="folder-front"] div[class*="border-t"] {
+  border-top-color: rgba(26, 26, 26, 0.15) !important;
+}
+
+/* Testimonials (Marquee & Standard cards) */
+.light-mode li[class*="bg-gradient-to-b from-[#181512]"],
+.light-mode .gold-card {
+  background: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px #101010 !important;
+  border-radius: 20px !important;
+}
+.light-mode li[class*="bg-gradient-to-b from-[#181512]"] p,
+.light-mode .gold-card p {
+  color: #101010 !important;
+  font-weight: 600 !important;
+}
+.light-mode li[class*="bg-gradient-to-b from-[#181512]"] div,
+.light-mode .gold-card div {
+  color: #101010 !important;
+}
+.light-mode li[class*="bg-gradient-to-b from-[#181512]"] p[class*="text-[#888888]"],
+.light-mode .gold-card p[class*="text-[#888888]"] {
+  color: #4A4A4A !important;
+}
+
+/* 4.9 Score / Reviews Stars / Google Branding Badge Color Correction */
+.light-mode div[style*="background: rgba(255, 149, 5, 0.08)"],
+.light-mode div[style*="background:rgba(255,149,5,0.08)"],
+.light-mode div[style*="color: rgb(255, 182, 39)"] {
+  background-color: #FFE066 !important;
+  border-color: #101010 !important;
+  color: #101010 !important;
+  box-shadow: 2px 2px 0px #101010 !important;
+}
+.light-mode .rating-badge-circle {
+  border-color: #101010 !important;
+}
+
+/* Statistics Circular Widgets */
+.light-mode div[style*="rgba(18,12,8,0.75)"] {
+  background: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px #101010 !important;
+}
+.light-mode div[style*="rgba(18,12,8,0.75)"] svg text {
+  fill: #CC5803 !important;
+  font-weight: 900 !important;
+}
+.light-mode div[style*="rgba(18,12,8,0.75)"] span {
+  color: #CC5803 !important;
+}
+
+/* Services Filter / Sticky Tabs Header */
+.light-mode div[class*="sticky"] {
+  background-color: rgba(255, 253, 240, 0.96) !important;
+  border-bottom: 2px solid #101010 !important;
+}
+.light-mode button[role="tab"] {
+  border: 1.5px solid #101010 !important;
+  color: #101010 !important;
+  background-color: #FFFFFF !important;
+}
+.light-mode button[role="tab"][aria-selected="true"] {
+  background-color: #FFE066 !important;
+  color: #101010 !important;
+}
+
+/* About Section Floating Card & Styles */
+.light-mode div[class*="bg-[#1A1A1A]"][class*="border-[#C9A84C]"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px #101010 !important;
+}
+.light-mode div[class*="bg-[#1A1A1A]"][class*="border-[#C9A84C]"] p {
+  color: #101010 !important;
+}
+.light-mode section[class*="bg-[#1A1A1A]"] {
+  background-color: #FFFDF0 !important;
+  border-top: 2px solid #101010 !important;
+  border-bottom: 2px solid #101010 !important;
+}
+
+/* Footer Section Styling */
+.light-mode footer {
+  background-color: #FFFBE7 !important; /* Slightly distinct beige-yellow footer background */
+  border-top: 2px solid #101010 !important;
+}
+.light-mode footer h3,
+.light-mode footer p,
+.light-mode footer a,
+.light-mode footer li {
+  color: #101010 !important;
+}
+.light-mode footer a:hover {
+  color: #CC5803 !important;
+}
+.light-mode footer div[class*="bg-[#1A1A1A]"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 3px 3px 0px #101010 !important;
+}
+
+/* General Blog / Services / Review page Cards overrides */
+.light-mode .blog-card,
+.light-mode div[class*="bg-[#1E1E1E]"],
+.light-mode div[class*="bg-[#181818]"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px #101010 !important;
+  color: #101010 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LIGHT MODE — COMPREHENSIVE FIXES
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Gold/Brown text (#C9A84C) — override to premium dark orange ── */
+.light-mode .text-\[\#C9A84C\],
+.light-mode [class*="text-[#C9A84C]"] {
+  color: #CC5803 !important;
+}
+.light-mode .fill-\[\#C9A84C\],
+.light-mode [class*="fill-[#C9A84C]"] {
+  fill: #CC5803 !important;
+}
+
+/* ── Short-form grey (#888) — not matched by #888888 rules ── */
+.light-mode .text-\[\#888\],
+.light-mode [class*="text-[#888]"] {
+  color: #4A4A4A !important;
+}
+.light-mode .border-\[\#888\],
+.light-mode [class*="border-[#888]"] {
+  border-color: #C0B080 !important;
+}
+
+/* ── Dark backgrounds (#0F0F0F, #1A1A1A) — used by inputs & cards ── */
+.light-mode div[class*="bg-[#1A1A1A]"],
+.light-mode section[class*="bg-[#1A1A1A]"] {
+  background-color: #FFFFFF !important;
+  border-color: #101010 !important;
+}
+.light-mode div[class*="bg-[#0F0F0F]"] {
+  background-color: #FFFDF0 !important;
+}
+
+/* ── Dark progress bar tracks (#2A2A2A) ── */
+.light-mode div[class*="bg-[#2A2A2A]"] {
+  background-color: #E2D8C8 !important;
+}
+.light-mode .border-\[\#2A2A2A\],
+.light-mode [class*="border-[#2A2A2A]"] {
+  border-color: #D1C8B0 !important;
+}
+
+/* ── Review page grid background (dark sections) ── */
+.light-mode section[style*="background: '#0F0F0F'"],
+.light-mode section[style*="background: #0F0F0F"] {
+  background-color: #FFFDF0 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   NAVBAR — COMPREHENSIVE LIGHT MODE OVERRIDES
+   ══════════════════════════════════════════════════════ */
+
+/* Header background */
+.light-mode header {
+  background-color: rgba(255, 253, 240, 0.96) !important;
+  border-bottom: 2px solid #101010 !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Nav pill container (desktop — inside <nav>) */
+.light-mode nav div[style*="rgba(12,12,12"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 3px 3px 0px #101010 !important;
+}
+
+/* Tablet nav pill container (inside <div>, NOT <nav>) */
+.light-mode header div[style*="rgba(12,12,12"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 3px 3px 0px #101010 !important;
+}
+
+/* Active link TubeLamp glow pill bg — NO border, NO shadow, just soft amber glow */
+.light-mode div[style*="rgba(255,149,5,0.12)"] {
+  background-color: rgba(255, 224, 102, 0.45) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Active link tubelight top bar stays orange — that's fine */
+.light-mode a[class*="text-\[\#FF9505\]"],
+.light-mode span[class*="text-\[\#FF9505\]"] {
+  color: #CC5803 !important;
+  font-weight: 800 !important;
+}
+
+/* Inactive nav link text — dark readable charcoal */
+.light-mode header a,
+.light-mode header nav a {
+  color: #4A4A4A;
+}
+.light-mode header a:hover,
+.light-mode header nav a:hover {
+  color: #CC5803 !important;
+}
+
+/* Mobile DROPDOWN MENU — was pitch black rgba(10,10,10,0.97) */
+.light-mode header nav[class*="sm:hidden"],
+.light-mode nav[class*="sm:hidden"][aria-label="Mobile navigation"] {
+  background-color: #FFFDF0 !important;
+  border-top: 2px solid #101010 !important;
+  border-bottom: 2px solid #101010 !important;
+}
+
+/* Tablet DROPDOWN MENU */
+.light-mode header nav[class*="lg:hidden"],
+.light-mode nav[class*="hidden sm:block lg:hidden"] {
+  background-color: #FFFDF0 !important;
+  border-top: 2px solid #101010 !important;
+}
+
+/* Any nav element that uses dark rgba backgrounds */
+.light-mode nav[style*="rgba(10,10,10"] {
+  background-color: #FFFDF0 !important;
+  border: 2px solid #101010 !important;
+}
+
+/* Mobile/Tablet dropdown INACTIVE links */
+.light-mode header nav a[class*="border-[#2A2A2A]"] {
+  background-color: #FFFFFF !important;
+  border-color: #C0B080 !important;
+  color: #4A4A4A !important;
+}
+
+/* Mobile/Tablet dropdown ACTIVE links */
+.light-mode header nav a[class*="border-[#FF9505]"],
+.light-mode header nav a[class*="bg-[#FF9505]"] {
+  background-color: #FFE066 !important;
+  border-color: #101010 !important;
+  color: #101010 !important;
+  box-shadow: 2px 2px 0px #101010 !important;
+}
+
+/* Bottom floating mobile pill nav */
+.light-mode nav[class*="bottom-5"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1), 3px 3px 0px #101010 !important;
+}
+.light-mode nav[class*="bottom-5"] a {
+  color: #4A4A4A !important;
+}
+.light-mode nav[class*="bottom-5"] a[class*="text-\[\#FF9505\]"],
+.light-mode nav[class*="bottom-5"] a[class*="text-[#FF9505]"] {
+  color: #CC5803 !important;
+}
+.light-mode nav[class*="bottom-5"] div[style*="rgba(255,149,5"] {
+  background-color: rgba(255, 224, 102, 0.5) !important;
+}
+
+/* Language toggle border */
+.light-mode .law-lang-switch {
+  border: 2px solid #101010 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   CONTACT PAGE — COMPREHENSIVE LIGHT MODE OVERRIDES
+   ══════════════════════════════════════════════════════ */
+
+/* Contact form wrapper card */
+.light-mode div.bg-\[\#1A1A1A\].border.border-\[\#2A2A2A\].rounded-2xl,
+.light-mode div[class*="bg-[#1A1A1A]"][class*="rounded-2xl"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 5px 5px 0px #101010 !important;
+}
+
+/* Form headings in contact */
+.light-mode div[class*="bg-[#1A1A1A]"] h2 {
+  color: #101010 !important;
+}
+.light-mode div[class*="bg-[#1A1A1A]"] p {
+  color: #4A4A4A !important;
+}
+
+/* Form input / select / textarea fields */
+.light-mode input[class*="bg-[#0F0F0F]"],
+.light-mode select[class*="bg-[#0F0F0F]"],
+.light-mode textarea[class*="bg-[#0F0F0F]"],
+.light-mode input[class*="bg-[#1A1A1A]"],
+.light-mode select[class*="bg-[#1A1A1A]"],
+.light-mode textarea[class*="bg-[#1A1A1A]"] {
+  background-color: #FFFEF6 !important;
+  border: 2px solid #C0B080 !important;
+  color: #101010 !important;
+}
+
+.light-mode input[class*="bg-[#0F0F0F]"]:focus,
+.light-mode select[class*="bg-[#0F0F0F]"]:focus,
+.light-mode textarea[class*="bg-[#0F0F0F]"]:focus {
+  border-color: #CC5803 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(204, 88, 3, 0.15) !important;
+}
+
+.light-mode input::placeholder,
+.light-mode textarea::placeholder {
+  color: #999999 !important;
+}
+
+/* Contact form labels */
+.light-mode label.block.text-sm.font-medium {
+  color: #101010 !important;
+}
+
+/* Submit button in contact form */
+.light-mode button[class*="bg-[#C9A84C]"],
+.light-mode button[class*="bg-gold"] {
+  background-color: #FFE066 !important;
+  color: #101010 !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px #101010 !important;
+}
+.light-mode button[class*="bg-[#C9A84C]"]:hover {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 2px 0px #101010 !important;
+}
+
+/* Gold divider line in contact info card */
+.light-mode .gold-divider {
+  background: linear-gradient(90deg, transparent, #CC5803 50%, transparent) !important;
+}
+
+/* WhatsApp button in contact */
+.light-mode a[class*="bg-[#25D366]"],
+.light-mode a[class*="bg-emerald"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 3px 3px 0px #101010 !important;
+}
+
+/* Google Maps iframe — remove dark-mode inversion filter */
+.light-mode iframe[title*="Advocate"] {
+  filter: none !important;
+  border: 2px solid #C0B080 !important;
+  border-radius: 16px !important;
+}
+
+/* "Get directions" link at bottom of contact */
+.light-mode a[class*="border-[#2A2A2A]"][class*="text-[#888888]"] {
+  border-color: #C0B080 !important;
+  color: #4A4A4A !important;
+  background-color: #FFFFFF !important;
+}
+.light-mode a[class*="border-[#2A2A2A]"][class*="text-[#888888]"]:hover {
+  color: #CC5803 !important;
+  border-color: #CC5803 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   REVIEWS PAGE — LIGHT MODE OVERRIDES
+   ══════════════════════════════════════════════════════ */
+
+/* Google Reviews badge pill */
+.light-mode div[class*="border-[#2A2A2A]"][class*="bg-[#1A1A1A]"] {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 3px 3px 0px #101010 !important;
+}
+.light-mode div[class*="border-[#2A2A2A]"][class*="bg-[#1A1A1A]"] span {
+  color: #101010 !important;
+}
+
+/* Rating progress bar tracks */
+.light-mode div[class*="h-2"][class*="bg-[#2A2A2A]"] {
+  background-color: #E2D8C8 !important;
+}
+
+/* Write Review CTA link */
+.light-mode a[class*="border-[#C9A84C]"][class*="text-[#C9A84C]"] {
+  border-color: #101010 !important;
+  color: #CC5803 !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 3px 3px 0px #101010 !important;
+}
+.light-mode a[class*="border-[#C9A84C]"][class*="text-[#C9A84C]"]:hover {
+  background-color: #FFE066 !important;
+  color: #101010 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   BLOG PAGE — ADDITIONAL LIGHT MODE FIXES
+   ══════════════════════════════════════════════════════ */
+
+/* Blog card background (from-[#181512] gradient) */
+.light-mode article[class*="from-[#181512]"],
+.light-mode div[class*="from-[#181512]"] {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px #101010 !important;
+}
+
+/* Blog card text colors */
+.light-mode article[class*="from-[#181512]"] h2,
+.light-mode article[class*="from-[#181512]"] p {
+  color: #101010 !important;
+}
+.light-mode article[class*="from-[#181512]"] p[class*="text-[#BDBDBD]"] {
+  color: #4A4A4A !important;
+}
+
+/* Blog post detail cards (TOC sidebar, related posts, CTA) */
+.light-mode div[class*="bg-[#1a1200]"] {
+  background-color: #FFFBE7 !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px #101010 !important;
+}
+.light-mode div[class*="bg-[#1a1200]"] p {
+  color: #101010 !important;
+}
+
+/* Blog sidebar link */
+.light-mode a[class*="bg-[#C9A84C]"],
+.light-mode a[class*="bg-gold"] {
+  background-color: #FFE066 !important;
+  color: #101010 !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 3px 3px 0px #101010 !important;
+}
+
+/* Blog related post cards */
+.light-mode a.gold-card {
+  background-color: #FFFFFF !important;
+  border: 2px solid #101010 !important;
+  box-shadow: 4px 4px 0px #101010 !important;
+}
+.light-mode a.gold-card h4 {
+  color: #101010 !important;
+}
+
+/* Blog body text (#888888 grey) — already covered globally but reinforce */
+.light-mode p[class*="text-[#888888]"],
+.light-mode p[class*="text-[#888]"] {
+  color: #4A4A4A !important;
+}
+
+/* Blog TOC active/inactive links */
+.light-mode a[class*="text-[#888888]"][class*="border-[#2A2A2A]"] {
+  color: #4A4A4A !important;
+  border-color: #C0B080 !important;
+}
+.light-mode a[class*="text-[#C9A84C]"][class*="border-[#C9A84C]"] {
+  color: #CC5803 !important;
+  border-color: #CC5803 !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   FINAL HIGH-SPECIFICITY OVERRIDES (must stay at bottom)
+   ═══════════════════════════════════════════════════════ */
+
+/* Footer section headings — must be DARK, not orange.
+   These come AFTER the [class*="text-[#C9A84C]"] rule so they win. */
+.light-mode footer h3.font-serif {
+  color: #101010 !important;
+}
+.light-mode footer h3[class*="text-[#C9A84C]"],
+.light-mode footer h3[class*="uppercase"] {
+  color: #101010 !important;
+}
+
+/* Hero headings — preserve the 3 distinct brand colors in BOTH themes.
+   Override the blanket h1 { color: #101010 } rule for the hero section only. */
+.light-mode #hero h1 {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+/* ADVOCATE word */
+.light-mode #hero h1[style*="F57C00"],
+.light-mode #hero h1[style*="f57c00"] {
+  color: #F57C00 !important;
+}
+/* LEGAL word */
+.light-mode #hero h1[style*="BF360C"],
+.light-mode #hero h1[style*="bf360c"] {
+  color: #BF360C !important;
+}
+/* ADVISOR word */
+.light-mode #hero h1[style*="E85D04"],
+.light-mode #hero h1[style*="e85d04"] {
+  color: #E85D04 !important;
+}
+
+/* Mobile bottom floating nav — TubeLamp must NOT get black border */
+.light-mode nav[class*="bottom-5"] div[style*="rgba(255,149,5,0.12)"] {
+  background-color: rgba(255, 224, 102, 0.45) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Tablet second-row nav bar active item TubeLamp — no black border */
+.light-mode header div[class*="sm:flex"] div[style*="rgba(255,149,5,0.12)"] {
+  background-color: rgba(255, 224, 102, 0.45) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Inactive link text in BOTH desktop pill nav and tablet bar */
+.light-mode nav a.text-\[\#888\],
+.light-mode nav a[class*="text-[#888]"],
+.light-mode header a.text-\[\#888\],
+.light-mode header a[class*="text-[#888]"] {
+  color: #4A4A4A !important;
+}
+.light-mode nav a.text-\[\#888\]:hover,
+.light-mode nav a[class*="text-[#888]"]:hover,
+.light-mode header a.text-\[\#888\]:hover,
+.light-mode header a[class*="text-[#888]"]:hover {
+  color: #CC5803 !important;
+}
+

@@ -41,7 +41,7 @@ const ServiceCard = ({ service, index = 0 }) => {
             stiffness: 160,
             damping: 20,
           }}
-          className="absolute top-2 w-[92%] h-[180px] rounded-xl shadow-2xl p-4 z-10 flex flex-col justify-between border border-[#CC5803]/25"
+          className="absolute top-2 w-[92%] h-[180px] rounded-xl shadow-2xl p-4 z-10 flex flex-col justify-between border border-[#CC5803]/25 overflow-hidden"
           style={{
             background: "linear-gradient(135deg, #FAF8F5, #EFECE6)",
             color: "#1A1612",
@@ -50,11 +50,11 @@ const ServiceCard = ({ service, index = 0 }) => {
           <div className="flex flex-col gap-1.5 h-full overflow-hidden">
             <div className="flex items-center gap-1.5 border-b border-black/10 pb-1 mb-0.5">
               <span className="text-lg">{service.emoji}</span>
-              <h4 className="font-serif font-bold text-xs text-[#CC5803] tracking-tight line-clamp-1">
+              <h4 className="font-serif font-bold text-xs text-[#CC5803] tracking-tight line-clamp-1 overflow-hidden break-words min-w-0">
                 {titleText}
               </h4>
             </div>
-            <p className="text-[10px] leading-relaxed font-sans text-neutral-700 line-clamp-3">
+            <p className="text-[10px] leading-relaxed font-sans text-neutral-700 line-clamp-2 overflow-hidden break-words">
               {longText}
             </p>
             {/* List items inside the paper sheet */}
@@ -110,11 +110,11 @@ const ServiceCard = ({ service, index = 0 }) => {
                 >
                   {service.emoji}
                 </div>
-                <h3 className="font-serif text-sm font-bold text-[#F0EDE6] tracking-tight group-hover:text-[#FF9505] transition-colors leading-snug">
+                <h3 className="font-serif text-sm font-bold text-[#F0EDE6] tracking-tight group-hover:text-[#FF9505] transition-colors leading-snug line-clamp-2 overflow-hidden break-words min-w-0">
                   {titleText}
                 </h3>
               </div>
-              <p className="text-[#888888] text-[10px] leading-relaxed line-clamp-2 pr-2">
+              <p className="text-[#888888] text-[10px] leading-relaxed line-clamp-2 pr-2 overflow-hidden break-words">
                 {shortText}
               </p>
             </div>

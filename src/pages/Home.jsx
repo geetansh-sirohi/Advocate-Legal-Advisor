@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { Phone, MessageCircle, ChevronRight, Shield, MapPin, Clock, Award, Star } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import { useTheme } from '../hooks/useTheme';
 import { services } from '../data/services';
 import { reviews } from '../data/reviews';
 import ServiceCard from '../components/ServiceCard';
@@ -184,6 +185,7 @@ const MarqueeTestimonialCard = ({ review }) => {
 ════════════════════════════════════════════════════════════════ */
 const Home = () => {
   const { t, language } = useLanguage();
+  const { theme } = useTheme();
   const [isRow1Hovered, setIsRow1Hovered] = useState(false);
   const [isRow2Hovered, setIsRow2Hovered] = useState(false);
 
@@ -193,7 +195,23 @@ const Home = () => {
   const row1Items = [...firstRow, ...firstRow, ...firstRow, ...firstRow];
   const row2Items = [...secondRow, ...secondRow, ...secondRow, ...secondRow];
 
+  /* ── Hero heading colours: dark = original screenshot look,
+         light = user-specified brand palette ── */
+  const heroColors = theme === 'light'
+    ? { advocate: '#F57C00', legal: '#BF360C', advisor: '#E85D04' }
+    : { advocate: '#FF9505', legal: '#F0EDE6', advisor: '#FFC971' };
 
+  /* ── Hero heading text shadows ── */
+  const heroShadow = theme === 'light'
+    ? { sm: 'none', lg: 'none' }
+    : {
+        advocate: '2px 2px 0 #4A1800,4px 4px 0 #4A1800,6px 6px 0 #4A1800,8px 8px 0 #3A1000',
+        legal:    '2px 2px 0 #3A1500,4px 4px 0 #3A1500,6px 6px 0 #3A1500,8px 8px 0 #2A0E00,10px 10px 0 #2A0E00',
+        advisor:  '2px 2px 0 #4A1800,4px 4px 0 #4A1800,6px 6px 0 #4A1800,8px 8px 0 #3A1000',
+        smAdvocate: '2px 2px 0 #4A1800,4px 4px 0 #4A1800,5px 5px 0 #3A1000',
+        smLegal:    '2px 2px 0 #3A1500,4px 4px 0 #3A1500,6px 6px 0 #2A0E00',
+        smAdvisor:  '2px 2px 0 #4A1800,4px 4px 0 #4A1800,5px 5px 0 #3A1000',
+      };
 
   const words = language === 'hi'
     ? ['एडवोकेट', 'लीगल', 'एडवाइजर']
@@ -285,22 +303,22 @@ const Home = () => {
 
               <div className="w-full flex justify-start pl-[8%]">
                 <h1 className="animate-fade-in-up delay-200"
-                  style={{ ...headingStyle, fontSize: 'clamp(3.5rem,9vw,9rem)', color: '#FF9505',
-                    textShadow: '2px 2px 0 #4A1800,4px 4px 0 #4A1800,6px 6px 0 #4A1800,8px 8px 0 #3A1000' }}>
+                  style={{ ...headingStyle, fontSize: 'clamp(3.5rem,9vw,9rem)', color: heroColors.advocate,
+                    textShadow: theme === 'light' ? 'none' : heroShadow.advocate }}>
                   {words[0]}
                 </h1>
               </div>
               <div className="w-full flex justify-center">
                 <h1 className="animate-fade-in-up delay-300"
-                  style={{ ...headingStyle, fontSize: 'clamp(5rem,13vw,13rem)', color: '#F0EDE6',
-                    textShadow: '2px 2px 0 #3A1500,4px 4px 0 #3A1500,6px 6px 0 #3A1500,8px 8px 0 #2A0E00,10px 10px 0 #2A0E00' }}>
+                  style={{ ...headingStyle, fontSize: 'clamp(5rem,13vw,13rem)', color: heroColors.legal,
+                    textShadow: theme === 'light' ? 'none' : heroShadow.legal }}>
                   {words[1]}
                 </h1>
               </div>
               <div className="w-full flex justify-end pr-[8%]">
                 <h1 className="animate-fade-in-up delay-400"
-                  style={{ ...headingStyle, fontSize: 'clamp(3.5rem,9vw,9rem)', color: '#FFC971',
-                    textShadow: '2px 2px 0 #4A1800,4px 4px 0 #4A1800,6px 6px 0 #4A1800,8px 8px 0 #3A1000' }}>
+                  style={{ ...headingStyle, fontSize: 'clamp(3.5rem,9vw,9rem)', color: heroColors.advisor,
+                    textShadow: theme === 'light' ? 'none' : heroShadow.advisor }}>
                   {words[2]}
                 </h1>
               </div>
@@ -363,20 +381,20 @@ const Home = () => {
           <div className="w-full text-center select-none mb-2">
             <h1 className="animate-fade-in-up delay-200 block"
               style={{ ...headingStyle, textAlign: 'left', paddingLeft: '5%',
-                fontSize: 'clamp(2.8rem,15vw,4.5rem)', color: '#FF9505',
-                textShadow: '2px 2px 0 #4A1800,4px 4px 0 #4A1800,5px 5px 0 #3A1000' }}>
+                fontSize: 'clamp(2.8rem,15vw,4.5rem)', color: heroColors.advocate,
+                textShadow: theme === 'light' ? 'none' : heroShadow.smAdvocate }}>
               {words[0]}
             </h1>
             <h1 className="animate-fade-in-up delay-300 block"
               style={{ ...headingStyle, textAlign: 'center',
-                fontSize: 'clamp(4rem,20vw,6.5rem)', color: '#F0EDE6',
-                textShadow: '2px 2px 0 #3A1500,4px 4px 0 #3A1500,6px 6px 0 #2A0E00' }}>
+                fontSize: 'clamp(4rem,20vw,6.5rem)', color: heroColors.legal,
+                textShadow: theme === 'light' ? 'none' : heroShadow.smLegal }}>
               {words[1]}
             </h1>
             <h1 className="animate-fade-in-up delay-400 block"
               style={{ ...headingStyle, textAlign: 'right', paddingRight: '5%',
-                fontSize: 'clamp(2.8rem,15vw,4.5rem)', color: '#FFC971',
-                textShadow: '2px 2px 0 #4A1800,4px 4px 0 #4A1800,5px 5px 0 #3A1000' }}>
+                fontSize: 'clamp(2.8rem,15vw,4.5rem)', color: heroColors.advisor,
+                textShadow: theme === 'light' ? 'none' : heroShadow.smAdvisor }}>
               {words[2]}
             </h1>
           </div>

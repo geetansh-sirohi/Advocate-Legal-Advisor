@@ -6,47 +6,9 @@ import {
   Star, BookOpen, Mail, Phone, Menu, X
 } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-
-/* ─── Language Toggle ─────────────────────────────────────── */
-const LangToggle = ({ lang, onToggle }) => {
-  const isHi = lang === 'hi';
-  return (
-    <button
-      onClick={onToggle}
-      role="switch"
-      aria-checked={isHi}
-      aria-label="Toggle language"
-      className="relative flex items-center h-8 w-[72px] rounded-full border-2 border-[#CC5803]/40 hover:border-[#FF9505]/70 bg-black/30 backdrop-blur-sm transition-all duration-200 flex-shrink-0 focus-visible:outline-2 focus-visible:outline-[#FF9505]"
-    >
-      <motion.div
-        layout
-        animate={{ x: isHi ? 36 : 2 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-        className="absolute w-6 h-6 rounded-full"
-        style={{
-          background: 'linear-gradient(145deg, #FF9505, #CC5803)',
-          boxShadow: '0 1px 4px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.2)',
-        }}
-      />
-      <span
-        className="absolute left-[7px] text-[9px] font-extrabold tracking-wider select-none transition-opacity duration-200"
-        style={{ color: '#FFB627', opacity: isHi ? 0.3 : 1 }}
-      >
-        EN
-      </span>
-      <span
-        className="absolute right-[7px] text-[10px] font-extrabold select-none transition-opacity duration-200"
-        style={{
-          fontFamily: "'Tiro Devanagari Hindi', serif",
-          color: '#FFB627',
-          opacity: isHi ? 1 : 0.3,
-        }}
-      >
-        हिं
-      </span>
-    </button>
-  );
-};
+import { useTheme } from '../hooks/useTheme';
+import LanguageToggle from './LanguageToggle';
+import SkyToggle from './ui/SkyToggle';
 
 /* ─── Tubelight Lamp Pill ─────────────────────────────────── */
 const TubeLamp = () => (
@@ -70,6 +32,7 @@ const TubeLamp = () => (
 /* ─── Main Navbar ─────────────────────────────────────────── */
 const Navbar = () => {
   const { t, language, toggleLanguage } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -120,7 +83,7 @@ const Navbar = () => {
 
             {/* LEFT: Lang toggle + Logo */}
             <div className="flex items-center gap-3 flex-shrink-0">
-              <LangToggle lang={language} onToggle={toggleLanguage} />
+              <LanguageToggle lang={language} onChange={toggleLanguage} theme={theme} />
               <Link
                 to="/"
                 className="flex items-center gap-2 group"
@@ -150,8 +113,12 @@ const Navbar = () => {
               aria-label="Main navigation"
             >
               <div
-                className="flex items-center gap-0.5 rounded-full py-1.5 px-2 border border-[#CC5803]/25 backdrop-blur-lg"
-                style={{ background: 'rgba(12,12,12,0.75)' }}
+                className="flex items-center gap-0.5 rounded-full py-1.5 px-2 backdrop-blur-lg"
+                style={{
+                  background: theme === 'light' ? 'rgba(255,255,255,0.96)' : 'rgba(12,12,12,0.75)',
+                  border: theme === 'light' ? '2px solid #101010' : '1px solid rgba(204,88,3,0.25)',
+                  boxShadow: theme === 'light' ? '3px 3px 0px #101010' : 'none',
+                }}
               >
                 {navItems.map((item) => (
                   <NavLink
@@ -162,7 +129,9 @@ const Navbar = () => {
                     className={({ isActive }) =>
                       [
                         'relative px-4 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 select-none whitespace-nowrap',
-                        isActive ? 'text-[#FF9505]' : 'text-[#888] hover:text-[#FFC971]',
+                        isActive
+                          ? theme === 'light' ? 'text-[#CC5803]' : 'text-[#FF9505]'
+                          : theme === 'light' ? 'text-[#4A4A4A] hover:text-[#CC5803]' : 'text-[#888] hover:text-[#FFC971]',
                       ].join(' ')
                     }
                   >
@@ -177,8 +146,11 @@ const Navbar = () => {
               </div>
             </nav>
 
-            {/* RIGHT: Call now + hamburger (mobile <768 & tablet 768–1023) */}
+            {/* RIGHT: Theme Toggle + Call now + hamburger (mobile <768 & tablet 768–1023) */}
             <div className="flex items-center gap-2 flex-shrink-0 ml-auto lg:ml-0">
+              <div className="scale-[0.75] origin-right flex items-center justify-center p-0.5 rounded-full bg-black/20 backdrop-blur-md border border-white/5">
+                <SkyToggle checked={theme === 'dark'} onChange={toggleTheme} />
+              </div>
               <a
                 href="tel:07007090183"
                 className="inline-flex items-center gap-1 font-bold text-xs px-3 py-2 rounded-full transition-all hover:-translate-y-px"
@@ -213,8 +185,13 @@ const Navbar = () => {
             aria-label="Tablet navigation"
           >
             <div
-              className="flex items-center gap-0.5 rounded-full py-1 px-2 border border-[#CC5803]/25 backdrop-blur-lg overflow-x-auto scrollbar-none"
-              style={{ background: 'rgba(12,12,12,0.75)', maxWidth: '100%' }}
+              className="flex items-center gap-0.5 rounded-full py-1 px-2 backdrop-blur-lg overflow-x-auto scrollbar-none"
+              style={{
+                background: theme === 'light' ? 'rgba(255,255,255,0.96)' : 'rgba(12,12,12,0.75)',
+                border: theme === 'light' ? '2px solid #101010' : '1px solid rgba(204,88,3,0.25)',
+                boxShadow: theme === 'light' ? '3px 3px 0px #101010' : 'none',
+                maxWidth: '100%',
+              }}
             >
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -227,7 +204,9 @@ const Navbar = () => {
                     className={({ isActive }) =>
                       [
                         'relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors duration-200 select-none whitespace-nowrap',
-                        isActive ? 'text-[#FF9505]' : 'text-[#888] hover:text-[#FFC971]',
+                        isActive
+                          ? theme === 'light' ? 'text-[#CC5803]' : 'text-[#FF9505]'
+                          : theme === 'light' ? 'text-[#4A4A4A] hover:text-[#CC5803]' : 'text-[#888] hover:text-[#FFC971]',
                       ].join(' ')
                     }
                   >
@@ -270,7 +249,7 @@ const Navbar = () => {
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               className="sm:hidden overflow-hidden border-t border-[#CC5803]/20"
-              style={{ background: 'rgba(10,10,10,0.97)' }}
+              style={{ background: theme === 'light' ? '#FFFDF0' : 'rgba(10,10,10,0.97)' }}
               aria-label="Mobile navigation"
             >
               <div className="px-4 py-4 grid grid-cols-2 gap-2">
@@ -286,8 +265,12 @@ const Navbar = () => {
                         [
                           'flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all border',
                           isActive
-                            ? 'border-[#FF9505]/50 bg-[#FF9505]/10 text-[#FF9505]'
-                            : 'border-[#2A2A2A] text-[#888] hover:text-[#FFC971] hover:border-[#CC5803]/30',
+                            ? theme === 'light'
+                              ? 'border-[#101010] bg-[#FFE066] text-[#101010] shadow-[2px_2px_0px_#101010]'
+                              : 'border-[#FF9505]/50 bg-[#FF9505]/10 text-[#FF9505]'
+                            : theme === 'light'
+                              ? 'border-[#C0B080] text-[#4A4A4A] hover:text-[#CC5803] hover:border-[#CC5803]'
+                              : 'border-[#2A2A2A] text-[#888] hover:text-[#FFC971] hover:border-[#CC5803]/30',
                         ].join(' ')
                       }
                     >
@@ -312,7 +295,7 @@ const Navbar = () => {
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               className="hidden sm:block lg:hidden overflow-hidden border-t border-[#CC5803]/20"
-              style={{ background: 'rgba(10,10,10,0.97)' }}
+              style={{ background: theme === 'light' ? '#FFFDF0' : 'rgba(10,10,10,0.97)' }}
               aria-label="Tablet dropdown navigation"
             >
               <div className="px-6 py-4 grid grid-cols-4 gap-2">
@@ -328,8 +311,12 @@ const Navbar = () => {
                         [
                           'flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all border justify-center',
                           isActive
-                            ? 'border-[#FF9505]/50 bg-[#FF9505]/10 text-[#FF9505]'
-                            : 'border-[#2A2A2A] text-[#888] hover:text-[#FFC971] hover:border-[#CC5803]/30',
+                            ? theme === 'light'
+                              ? 'border-[#101010] bg-[#FFE066] text-[#101010] shadow-[2px_2px_0px_#101010]'
+                              : 'border-[#FF9505]/50 bg-[#FF9505]/10 text-[#FF9505]'
+                            : theme === 'light'
+                              ? 'border-[#C0B080] text-[#4A4A4A] hover:text-[#CC5803] hover:border-[#CC5803]'
+                              : 'border-[#2A2A2A] text-[#888] hover:text-[#FFC971] hover:border-[#CC5803]/30',
                         ].join(' ')
                       }
                     >
@@ -347,7 +334,12 @@ const Navbar = () => {
       {/* ── Mobile bottom floating pill (< 768px only) ── */}
       <nav
         className="sm:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[999] flex items-center gap-1 rounded-full py-2.5 px-3 border border-[#CC5803]/30 backdrop-blur-xl shadow-2xl"
-        style={{ background: 'rgba(10,10,10,0.92)', boxShadow: '0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(204,88,3,0.15)' }}
+        style={{
+          background: theme === 'light' ? 'rgba(255,255,255,0.97)' : 'rgba(10,10,10,0.92)',
+          boxShadow: theme === 'light'
+            ? '0 8px 30px rgba(0,0,0,0.1), 0 0 0 2px #101010, 3px 3px 0px #101010'
+            : '0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(204,88,3,0.15)',
+        }}
         aria-label="Mobile bottom navigation"
       >
         {navItems.map((item) => {
@@ -361,7 +353,9 @@ const Navbar = () => {
               className={({ isActive }) =>
                 [
                   'relative px-3 py-2.5 rounded-full transition-colors duration-200',
-                  isActive ? 'text-[#FF9505]' : 'text-[#666] hover:text-[#FFC971]',
+                  isActive
+                    ? theme === 'light' ? 'text-[#CC5803]' : 'text-[#FF9505]'
+                    : theme === 'light' ? 'text-[#4A4A4A] hover:text-[#CC5803]' : 'text-[#666] hover:text-[#FFC971]',
                 ].join(' ')
               }
             >
